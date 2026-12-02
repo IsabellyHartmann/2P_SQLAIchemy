@@ -37,9 +37,14 @@ alembic init alembic
     # Cria o ficheiro alembic.ini
 
 # Criar o alembic.ini vom a base de dados que vai ficar associada
+# Configurar env.py
+ #Por baixo das instrucoes
+    import sys,os
+    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__),"..")))
 
 # Criar o ficheiro de configuracao
 alembic revision --autogenerate -m "Create tables"
 
 # Migarar para base de dados
 alembic upgrade head
+
