@@ -20,7 +20,7 @@ pip install sqlalchemy alembic
 
 # Criar ficheiro com listagem dos módulos do projeto
 pip freeze > requirements.txt
-´
+
 # Instalar os módulos a partir dos requirements.txt
 pip install -r requirements.txt
 
@@ -30,3 +30,16 @@ def enable_foreign_keys(dbapi_connection,connection_record):
     cursor = dbapi_connection.cursor()
     cursor.execute("PRAGMA foreign_keys = ON")
     cursor.close()
+
+# Iniciar o alembic
+alembic init alembic
+    # Cria a pasta alembic
+    # Cria o ficheiro alembic.ini
+
+# Criar o alembic.ini vom a base de dados que vai ficar associada
+
+# Criar o ficheiro de configuracao
+alembic revision --autogenerate -m "Create tables"
+
+# Migarar para base de dados
+alembic upgrade head
