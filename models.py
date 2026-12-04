@@ -1,5 +1,7 @@
 from sqlalchemy import create_engine, Column, String, Integer, Boolean, ForeignKey, DateTime, event
-from sqlalchemy.orm import declarative_base
+from sqlalchemy.orm import declarative_base, sessionmaker
+
+session = sessionmaker(bind = db, autocommit=False) # Variável que permite criar uma conexão com o banco de dados
 
 
 db = create_engine("sqlite:///tasks.db")
@@ -44,3 +46,20 @@ class Task(Base):
         self.start_date = start_date
         self.user = user
         self.state = state
+
+
+    def save_task(self):
+        session.add(self)
+        session.commit()
+
+    def delete_task(self):
+        session.delete(self)
+        session.commit()
+
+    def update_task(self,task_up,duration_up,start_date_up,user_up,state_up):
+        self.task = task_up
+        self.duration = duration_up
+        self.start_date = start_date_up
+        self.user = user_up
+        self.state = state_up
+        session.commit()
