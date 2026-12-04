@@ -26,7 +26,7 @@ def register_task(session,tsk: Task):
 
 @manage_session
 def edit_task(session,update_data_tsk: Task):
-    pass
+    task_found: Task = session.query(Task).filter(Task.id==update_data_tsk.id).first()
 
 @manage_session
 def delete_task(session,id_tsk: int):
