@@ -19,17 +19,31 @@ def manage_session(func):
                 return None
     return wrapper
 
+# Implementação das funções de manipulação de tarefas com o decorador manage_session
 @manage_session
 def register_task(session,tsk: Task):
     tsk.save_task()
     print("Task created with success")
 
 @manage_session
-def edit_task(session,update_data_tsk: Task):
-    task_found: Task = session.query(Task).filter(Task.id==update_data_tsk.id).first()
+def edit_task(session, id:int, udt: Task):
+    # task_found: Task = session.query(Task).filter(Task.id==update_data_tsk.id).first()
+    task_found: Task = session.get(Task,id)
+    if not task_found:
+        raise ValueError("Task not found")
+    task_found.update_task(udt.task,udt.duration,udt.start_date,udt.user,udt.state)
+    print("Task updated with success")
+    task_found.save_task()
 
 @manage_session
 def delete_task(session,id_tsk: int):
-    pass
+    tsk = session.get(Task,id_tsk)
+    if not tsk:
+        raise ValueError("Task not found")
+    tsk.delete_task()
+    print("Task deleted with success")
 
+t = Task("Reunir com o chefe",45,datetime(2026,12,10,10,0,0),1)
+register_task(t)
+                                        
 

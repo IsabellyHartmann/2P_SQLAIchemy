@@ -1,11 +1,10 @@
 from sqlalchemy import create_engine, Column, String, Integer, Boolean, ForeignKey, DateTime, event
-from sqlalchemy.orm import declarative_base, sessionmaker
-
-session = sessionmaker(bind = db, autocommit=False) # Variável que permite criar uma conexão com o banco de dados
-
+from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
 db = create_engine("sqlite:///tasks.db")
 Base = declarative_base() # Diz a classe que ela vai ser uma tabela da base de dados
+session = sessionmaker(bind = db, autocommit=False) # Variável que permite criar uma conexão com o banco de dados
+session = Session()
 
 @event.listens_for(db,"connect")
 def enable_foreign_keys(dbapi_connection,connection_record):
