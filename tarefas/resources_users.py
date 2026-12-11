@@ -1,5 +1,5 @@
 from sqlalchemy.orm import sessionmaker
-from models import User, db
+from tarefas.models import User, db
 
 
 def register_user(u: User):

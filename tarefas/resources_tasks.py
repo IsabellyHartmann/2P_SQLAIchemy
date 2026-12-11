@@ -1,4 +1,4 @@
-from models import Task, db
+from tarefas.models import Task, db
 from sqlalchemy.orm import sessionmaker
 from datetime import datetime
 from functools import wraps
